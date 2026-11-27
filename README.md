@@ -11,4 +11,6 @@ whatsoever.
 
 Fully vibe-coded.
 
+[Install here](https://community.obsidian.md/plugins/gemtext)
+
 MIT licensed. (C) Karel Bilek 2026
