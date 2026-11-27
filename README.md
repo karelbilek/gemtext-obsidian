@@ -1,6 +1,13 @@
 ### Gemtext Obsidian plugin
 
-Plugin that parses and correctly displays Gemtext (Gemini protocol).
+Plugin that parses and correctly displays Gemtext (format Gemini protocol).
+
+Linking works similarly to normal Obsidian markdown.
+
+The CSS aims to be similar to Obsidian itself.
+
+There is no checking of date correctness for gemlog entries, or any date logic
+whatsoever.
 
 Fully vibe-coded.
 
