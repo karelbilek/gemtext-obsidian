@@ -1,4 +1,4 @@
-import { Plugin, TextFileView, WorkspaceLeaf } from "obsidian";
+import { Plugin, TextFileView, Vault, WorkspaceLeaf } from "obsidian";
 import { EditorState, Range } from "@codemirror/state";
 import { Decoration, DecorationSet, EditorView, ViewPlugin, ViewUpdate, keymap } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
@@ -58,7 +58,9 @@ class GemtextView extends TextFileView {
 	constructor(leaf: WorkspaceLeaf) {
 		super(leaf);
 		this.contentEl.addClass("gmi-view");
-		const readable = (this.app.vault as any).getConfig?.("readableLineLength") ?? true;
+		// getConfig is undocumented; reads the "Readable line length" setting.
+		const vault = this.app.vault as Vault & { getConfig?: (key: string) => unknown };
+		const readable = vault.getConfig?.("readableLineLength") !== false;
 		const editorEl = this.contentEl.createDiv({ cls: "markdown-source-view cm-s-obsidian mod-cm6 gmi-editor" });
 		editorEl.toggleClass("is-readable-line-width", readable);
 		this.editor = new EditorView({
@@ -87,7 +89,7 @@ class GemtextView extends TextFileView {
 			const a = (e.target as HTMLElement).closest("a");
 			if (!a || hasScheme(a.getAttribute("href") ?? "")) return;
 			e.preventDefault();
-			this.openLink(a.getAttribute("href") ?? "", e.metaKey || e.ctrlKey);
+			void this.openLink(a.getAttribute("href") ?? "", e.metaKey || e.ctrlKey);
 		});
 	}
 
@@ -118,7 +120,7 @@ class GemtextView extends TextFileView {
 		for (let i = 1; i < n; i++) if (doc.line(i).text.startsWith("```")) pre = !pre;
 		const l = classify(doc.line(n).text, pre);
 		if (l.kind !== "link" || !l.url) return false;
-		this.openLink(l.url, newLeaf);
+		void this.openLink(l.url, newLeaf);
 		return true;
 	}
 
